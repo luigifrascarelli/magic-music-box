@@ -108,3 +108,98 @@ const SONGS = [
 { dur: "3:12", sortDur: "0312", name: "Shiver the Elf", url: "songs/shiver-the-elf.mp3", performer: "DJ Circle Time ft. Pre-K Orange", notes: "A song about Shiver the elf, who loves Pre-K Orange for their kindness and respect.", mood: ["Sing-Along"], occasion: "Christmas", category: [] },
 { dur: "3:12", sortDur: "0312", name: "Shiver the Elf", url: "songs/shiver-the-elf.mp3", performer: "DJ Circle Time ft. Pre-K Orange", notes: "A song about Shiver the elf, who loves Pre-K Orange for their kindness and respect.", mood: ["Sing-Along"], occasion: "", category: [], bonus: true, collection: "Christmas" }
 ];
+
+
+/* ============================================================
+   CONTACT + FAQ
+   CONTACT_EMAIL is shown on the Contact page.
+   FAQS is the list on the FAQ page. To add a question, copy one
+   item: q = the question, a = a list of paragraphs (simple HTML
+   is fine). Optional: video = a link that adds a "Watch the
+   walkthrough video" button under the answer.
+   In-answer links: <button type="button" class="faq-link-btn"
+   data-goto="contact">...</button>  (contact, jukebox, library,
+   bonus, spanish)
+   ============================================================ */
+const CONTACT_EMAIL = "magicmusicboxapp@gmail.com";
+
+const FAQS = [
+  {
+    q: "Who creates the songs?",
+    a: [
+      "Magic Music Box started with a question. One evening, a four-year-old looked up at her dad and asked, \u201cPapi, what do you do for work?\u201d He works as an AI strategist, so he tried something different: \u201cI work with robots. Sort of. I use my computer to talk to a robot.\u201d Her eyes lit up.",
+      "He showed her what that looks like by making a simple song together, about dragons and unicorns. Watching her face light up turned a dad explaining his job into a project the two of them could build together.",
+      "Now they share it with her classroom, Pre-K Orange, turning what the class learns each week into playful, educational songs you can dance to. Every song is made with the help of AI, with the ideas coming from a dad and the week\u2019s lessons."
+    ]
+  },
+  {
+    q: "Who is Magic Music Box for?",
+    a: [
+      "It\u2019s made first and foremost for Pre-K Orange, the classroom. Other little listeners and their grown-ups are welcome to sing and dance along too."
+    ]
+  },
+  {
+    q: "Is there a mobile app available?",
+    a: [
+      "There\u2019s no App Store or Google Play app, and you don\u2019t need one. Magic Music Box is a web app: add it to your home screen and it opens just like an app, with its own icon, in about 10 seconds.",
+      "<b>iPhone or iPad:</b> open the site in Safari, tap the Share icon, tap <b>Add to Home Screen</b>, then tap <b>Add</b>.",
+      "<b>Android:</b> open the site in Chrome, tap the \u22ee menu, then tap <b>Add to Home Screen</b> (or <b>Install app</b>)."
+    ],
+    video: ""  // paste your walkthrough video link between the quotes to show a "Watch the walkthrough video" button
+  },
+  {
+    q: "How do I listen to the songs in the car or at home?",
+    a: [
+      "Open the <button type=\"button\" class=\"faq-link-btn\" data-goto=\"jukebox\">Jukebox</button> and tap play. The songs play one after another, and you can shuffle or repeat them. While it plays, your phone\u2019s lock-screen controls work too.",
+      "To hear it on a bigger speaker or in the car, connect your phone with Bluetooth, AirPlay, CarPlay or Android Auto, the same way you would for any music or podcast. Driving somewhere with a weak signal? Download the songs first (see below)."
+    ]
+  },
+  {
+    q: "Does it work offline?",
+    a: [
+      "Yes, once the songs are downloaded to your device. On the Jukebox page, tap <b>Download all songs for offline listening</b> while you\u2019re on Wi-Fi. A song you play once while online is also saved for next time."
+    ]
+  },
+  {
+    q: "Can I download the songs?",
+    a: [
+      "Yes. Every song has a download button (the little arrow icon) in the Library and the Jukebox queue. Tap it and the song saves to your device."
+    ]
+  },
+  {
+    q: "How do I create my own playlist?",
+    a: [
+      "Go to the <button type=\"button\" class=\"faq-link-btn\" data-goto=\"jukebox\">Jukebox</button> and tap <b>Customize Queue</b>. Pick the songs you want (you can filter by category, or use <b>Select All</b> and <b>Clear All</b>), then tap <b>Start Jukebox</b>."
+    ]
+  },
+  {
+    q: "Can I request a song to be created or added?",
+    a: [
+      "Yes, please do! Send us your idea through the <button type=\"button\" class=\"faq-link-btn\" data-goto=\"contact\">Contact page</button>. Tell us the topic, the letter or the lesson, and what your little one loves."
+    ]
+  },
+  {
+    q: "How often are songs added?",
+    a: [
+      "Regularly. New songs follow what Pre-K Orange is learning each week, and special and seasonal songs show up in Bonus Tracks. Check back often, or add the site to your home screen so it\u2019s one tap away."
+    ]
+  },
+  {
+    q: "What are the Espa\u00f1ol songs?",
+    a: [
+      "They\u2019re Spanish songs, mostly written by the creator for his daughter, and they\u2019re great for anyone who wants to learn Spanish. The themes are usually inspirational, and some cover topics from the class\u2019s weekly lesson plans. Find them on the <button type=\"button\" class=\"faq-link-btn\" data-goto=\"spanish\">Espa\u00f1ol page</button>."
+    ]
+  },
+  {
+    q: "Is it free? Are there ads?",
+    a: [
+      "Magic Music Box is completely free, and there are no ads."
+    ]
+  },
+  {
+    q: "A song won\u2019t play, or I don\u2019t see the newest songs.",
+    a: [
+      "Refresh the page. If you added it to your home screen, close the app completely and open it again while you\u2019re online, and the newest songs will appear. Still stuck? Let us know through the <button type=\"button\" class=\"faq-link-btn\" data-goto=\"contact\">Contact page</button>."
+    ]
+  }
+];

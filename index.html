@@ -548,6 +548,130 @@
     .home-tile{ padding:28px 20px; }
   }
 
+
+  /* ---------- home: section label + "coming soon" badge ---------- */
+  .home-section-label{
+    grid-column:1 / -1;
+    display:flex; align-items:center; gap:12px;
+    margin:10px 0 -2px;
+    font-size:11px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--text-2);
+  }
+  .home-section-label::after{ content:""; flex:1; height:1px; background:var(--border); }
+  .home-tile-badge.soon{
+    background:linear-gradient(135deg,#b967ff,#33d9ff);
+    box-shadow:0 0 12px rgba(185,103,255,0.6);
+  }
+
+  /* ---------- Video Shorts teaser ---------- */
+  .vs-hero{
+    border-radius:22px;
+    border:2px solid transparent;
+    background:
+      linear-gradient(160deg, var(--panel-2), var(--panel)) padding-box,
+      linear-gradient(135deg, #ff2fd6, #b967ff, #33d9ff) border-box;
+    padding:16px 16px 26px;
+    text-align:center;
+    margin-bottom:8px;
+  }
+  .vs-cast{ display:block; width:100%; height:auto; border-radius:14px; margin-bottom:20px; }
+  .vs-soon{
+    display:inline-block; padding:4px 14px; border-radius:999px;
+    background:linear-gradient(135deg,#b967ff,#33d9ff); color:#fff;
+    font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase;
+  }
+  .vs-title{
+    font-family:'Audiowide', sans-serif; font-weight:400;
+    font-size:clamp(22px, 4.6vw, 32px); margin:12px 0 8px;
+    background:linear-gradient(90deg, #ff2fd6 0%, #b967ff 50%, #33d9ff 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .vs-tagline{ color:var(--text-0); font-weight:700; font-size:15.5px; line-height:1.45; margin:0 auto 12px; max-width:560px; padding:0 8px; }
+  .vs-blurb{ color:var(--text-1); font-size:14.5px; line-height:1.65; max-width:640px; margin:0 auto; padding:0 8px; }
+  .vs-h{
+    font-size:12.5px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--callout-text); margin:30px 0 12px;
+  }
+  .vs-cast-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; }
+  .vs-card{
+    background:var(--panel); border:1px solid var(--border); border-left:5px solid var(--c);
+    border-radius:14px; padding:14px 16px;
+  }
+  .vs-card-name{ font-family:'Audiowide', sans-serif; color:var(--c); font-size:17px; }
+  .vs-card-role{ font-size:11px; font-weight:800; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-2); margin:2px 0 7px; }
+  .vs-card p{ margin:0; font-size:13.5px; line-height:1.5; color:var(--text-1); }
+  .vs-note{ font-size:13px; line-height:1.5; color:var(--text-2); margin:12px 2px 0; }
+  .vs-episodes{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .vs-episodes li{
+    display:flex; gap:14px; align-items:flex-start;
+    background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px 16px;
+  }
+  .vs-ep-num{
+    flex-shrink:0; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+    background:linear-gradient(135deg,#ff2fd6,#b967ff,#33d9ff); color:#fff; font-weight:800; font-size:14px;
+  }
+  .vs-ep-num.more{ background:var(--panel-2); border:1px dashed var(--text-2); color:var(--text-2); font-size:15px; }
+  .vs-ep-title{ font-weight:800; color:var(--text-0); font-size:15px; }
+  .vs-ep-len{ font-weight:600; color:var(--text-2); font-size:12.5px; margin-left:8px; white-space:nowrap; }
+  .vs-ep-desc{ color:var(--text-1); font-size:13.5px; line-height:1.5; margin-top:3px; }
+
+  /* ---------- FAQ ---------- */
+  .faq-list{ display:flex; flex-direction:column; gap:10px; }
+  .faq-item{ background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:border-color 0.15s ease; }
+  .faq-item[open]{ border-color:rgba(255,47,214,0.45); }
+  .faq-item summary{
+    list-style:none; cursor:pointer; min-height:52px; padding:14px 18px;
+    display:flex; align-items:center; gap:12px;
+    font-weight:700; font-size:15px; line-height:1.35; color:var(--text-0);
+  }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{
+    content:""; margin-left:auto; flex-shrink:0; width:9px; height:9px;
+    border-right:2.5px solid #b967ff; border-bottom:2.5px solid #b967ff;
+    transform:translateY(-3px) rotate(45deg); transition:transform 0.2s ease;
+  }
+  .faq-item[open] summary::after{ transform:translateY(3px) rotate(-135deg); }
+  .faq-item summary:focus-visible{ outline:2px solid #ff2fd6; outline-offset:-2px; }
+  .faq-answer{ padding:0 18px 18px; color:var(--text-1); font-size:14.5px; line-height:1.65; }
+  .faq-answer p{ margin:0 0 10px; }
+  .faq-answer p:last-child{ margin-bottom:0; }
+  .faq-answer a, .faq-link-btn{ color:var(--callout-text); font-weight:700; }
+  .faq-link-btn{ background:none; border:none; padding:0; font:inherit; font-weight:700; text-decoration:underline; cursor:pointer; }
+  .faq-video{
+    display:inline-flex; align-items:center; gap:8px; margin-top:4px; padding:10px 16px;
+    border-radius:12px; background:linear-gradient(135deg,#ff2fd6,#b967ff,#33d9ff);
+    color:#fff !important; text-decoration:none; font-size:14px;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-card{
+    background:linear-gradient(160deg, var(--panel-2), var(--panel));
+    border:1px solid var(--border); border-radius:22px; padding:30px 20px 26px; text-align:center;
+  }
+  .contact-label{ font-size:11px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--callout-text); }
+  .contact-email{
+    font-family:'Audiowide', sans-serif; font-size:clamp(14px, 4.4vw, 22px);
+    margin:8px 0 22px; word-break:break-all; color:var(--text-0);
+  }
+  .contact-actions{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .contact-btn{
+    flex:1 1 180px; max-width:260px; min-height:50px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 18px; border-radius:14px; font-size:15px; font-weight:800; font-family:inherit;
+    border:1px solid var(--border); background:var(--panel); color:var(--text-0);
+    cursor:pointer; text-decoration:none;
+  }
+  .contact-btn:hover{ border-color:#ff2fd6; }
+  .contact-btn.primary{
+    border:none; color:#fff; background:linear-gradient(135deg,#ff2fd6,#b967ff,#33d9ff);
+    box-shadow:0 6px 20px rgba(255,47,214,0.35);
+  }
+  .contact-btn svg{ width:18px; height:18px; flex-shrink:0; }
+  .contact-topics{ list-style:none; padding:0; margin:26px auto 0; max-width:430px; text-align:left; display:flex; flex-direction:column; gap:10px; }
+  .contact-topics li{ font-size:14px; line-height:1.5; color:var(--text-1); }
+  .contact-topics b{ color:var(--text-0); }
+  .contact-hint{ font-size:12.5px; color:var(--text-2); margin:20px 0 0; }
+
   /* ---------- nav pill ---------- */
   .nav-pill{
     flex-shrink:0;
@@ -1046,6 +1170,63 @@
         <div class="home-tile-title">Español</div>
         <div class="home-tile-sub">Canciones en español &middot; Spanish songs</div>
       </button>
+
+
+      <div class="home-section-label">Watch &amp; Info</div>
+
+      <button class="home-tile" id="tileVideo" type="button">
+        <span class="home-tile-badge soon">Coming Soon</span>
+        <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="tileVidGrad" x1="0" y1="0" x2="120" y2="84" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff2fd6"/>
+              <stop offset="50%" stop-color="#b967ff"/>
+              <stop offset="100%" stop-color="#33d9ff"/>
+            </linearGradient>
+          </defs>
+          <rect x="12" y="22" width="96" height="58" rx="11" stroke="url(#tileVidGrad)" stroke-width="3.5"/>
+          <path d="M52 38 L52 64 L76 51 Z" stroke="url(#tileVidGrad)" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="44" y1="22" x2="36" y2="9" stroke="url(#tileVidGrad)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="34" cy="6" r="4" stroke="url(#tileVidGrad)" stroke-width="2.5"/>
+          <line x1="76" y1="22" x2="84" y2="9" stroke="url(#tileVidGrad)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="86" cy="6" r="4" stroke="url(#tileVidGrad)" stroke-width="2.5"/>
+        </svg>
+        <div class="home-tile-title">Video Shorts</div>
+        <div class="home-tile-sub">Meet Tutti &amp; Frutti, the friendly aliens</div>
+      </button>
+
+      <button class="home-tile" id="tileFaq" type="button">
+        <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="tileFaqGrad" x1="0" y1="0" x2="120" y2="84" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff2fd6"/>
+              <stop offset="50%" stop-color="#b967ff"/>
+              <stop offset="100%" stop-color="#33d9ff"/>
+            </linearGradient>
+          </defs>
+          <path d="M20 6H100A10 10 0 0 1 110 16V56A10 10 0 0 1 100 66H54L34 80V66H20A10 10 0 0 1 10 56V16A10 10 0 0 1 20 6Z" stroke="url(#tileFaqGrad)" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="60" y="37" text-anchor="middle" dominant-baseline="central" font-family="Audiowide, sans-serif" font-size="34" fill="url(#tileFaqGrad)">?</text>
+        </svg>
+        <div class="home-tile-title">FAQ</div>
+        <div class="home-tile-sub">Answers for parents &amp; teachers</div>
+      </button>
+
+      <button class="home-tile" id="tileContact" type="button">
+        <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="tileContactGrad" x1="0" y1="0" x2="120" y2="84" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff2fd6"/>
+              <stop offset="50%" stop-color="#b967ff"/>
+              <stop offset="100%" stop-color="#33d9ff"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="16" width="100" height="62" rx="9" stroke="url(#tileContactGrad)" stroke-width="3.5"/>
+          <path d="M13 22L60 55L107 22" stroke="url(#tileContactGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M104 4L105.5 8.5L110 10L105.5 11.5L104 16L102.5 11.5L98 10L102.5 8.5Z" fill="url(#tileContactGrad)" opacity="0.85"/>
+        </svg>
+        <div class="home-tile-title">Contact</div>
+        <div class="home-tile-sub">Feedback, requests &amp; questions</div>
+      </button>
     </div>
   </div>
 
@@ -1080,6 +1261,142 @@
     <button class="builder-quick-btn" id="spanishInMainBtn" type="button" style="display:none; margin-bottom:20px;"></button>
     <div id="spanishGrid" class="grid" style="display:none;"></div>
     <div class="empty-state" id="spanishEmpty">No Spanish songs yet — check back soon!</div>
+  </div>
+
+  <div id="videoView" style="display:none;">
+    <div class="builder-header">
+      <button class="builder-back" id="videoBackBtn" type="button" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2>Video Shorts</h2>
+    </div>
+    <div class="vs-hero">
+      <img class="vs-cast" src="images/tutti-frutti-cast.webp" width="1568" height="735" alt="Tutti, Frutti, Gelato, Confetti and Biscotti, the five friendly aliens from Planet B-Nice, standing among fluffy clouds.">
+      <span class="vs-soon">Coming Soon</span>
+      <h3 class="vs-title">Friendly Aliens: Tutti &amp; Frutti</h3>
+      <p class="vs-tagline">They came to Earth for a funny collection of things. They stayed for the pillows.</p>
+      <p class="vs-blurb">Two friendly aliens from Planet B-Nice, Tutti and Frutti, have a secret: they LOVE collecting funny things from Earth. When they visit, they leave behind messages, giggles and a trail of sparkles. Now you can visit their world too, with bouncing clouds, disco balls, marshmallow pillows and a very fluffy neighbor named Gelato. Hi! Hi! Hi! See you soon!</p>
+    </div>
+
+    <h3 class="vs-h">Meet the Gnocchi</h3>
+    <div class="vs-cast-grid">
+        <div class="vs-card" style="--c:#3f9d36;">
+          <div class="vs-card-name">Tutti</div>
+          <div class="vs-card-role">Green &middot; age 8</div>
+          <p>Silly, mischievous and the shorter of the two. Loves pizza with gummy worms, and always says &ldquo;Quality control!&rdquo;</p>
+        </div>
+        <div class="vs-card" style="--c:#2b78c8;">
+          <div class="vs-card-name">Frutti</div>
+          <div class="vs-card-role">Blue &middot; age 12</div>
+          <p>The leader. Smart, determined and wearing a gold star badge. Loves cotton candy because it looks like the clouds back home.</p>
+        </div>
+        <div class="vs-card" style="--c:#2f9374;">
+          <div class="vs-card-name">Gelato</div>
+          <div class="vs-card-role">Mint green &middot; the gentle elder</div>
+          <p>Big, kind and fluffy, with a cherry on top. He hugs everyone.</p>
+        </div>
+        <div class="vs-card" style="--c:#d04c89;">
+          <div class="vs-card-name">Confetti</div>
+          <div class="vs-card-role">Pink with rainbow sprinkles</div>
+          <p>Tiny, hyper and always bouncing.</p>
+        </div>
+        <div class="vs-card" style="--c:#a06a30;">
+          <div class="vs-card-name">Biscotti</div>
+          <div class="vs-card-role">Cookie-colored &middot; the baby</div>
+          <p>Tiny and cute. Copies everything Tutti does, and babbles right along.</p>
+        </div>
+    </div>
+    <p class="vs-note">Everyone from Planet B-Nice is a Gnocchi (say &ldquo;NYOH-kee&rdquo;). They are happy and friendly, always wave hi, and love dance parties and disco balls.</p>
+
+    <h3 class="vs-h">First episodes</h3>
+    <ul class="vs-episodes">
+        <li>
+          <span class="vs-ep-num">1</span>
+          <div>
+            <div><span class="vs-ep-title">Meet the Aliens</span><span class="vs-ep-len">46 sec</span></div>
+            <div class="vs-ep-desc">Take a tour of the ship, share some snacks, see The Collection and snap a silly-hat selfie.</div>
+          </div>
+        </li>
+        <li>
+          <span class="vs-ep-num">2</span>
+          <div>
+            <div><span class="vs-ep-title">Welcome to B-Nice</span><span class="vs-ep-len">44 sec</span></div>
+            <div class="vs-ep-desc">The aliens land, meet the neighbors, hug hello and take a welcome walk. Spoiler: they NEED a pillow!</div>
+          </div>
+        </li>
+        <li>
+          <span class="vs-ep-num">3</span>
+          <div>
+            <div><span class="vs-ep-title">What Makes a Gnocchi Special?</span><span class="vs-ep-len">46 sec</span></div>
+            <div class="vs-ep-desc">Wave street, a disco party and a tour of The Collection. Quality control!</div>
+          </div>
+        </li>
+    </ul>
+
+    <h3 class="vs-h">Also on the way</h3>
+    <ul class="vs-episodes">
+        <li>
+          <span class="vs-ep-num more">+</span>
+          <div>
+            <div><span class="vs-ep-title">Tutti&rsquo;s Pizza Lab</span></div>
+            <div class="vs-ep-desc">A pizza invention goes wrong, until cotton candy saves the day.</div>
+          </div>
+        </li>
+        <li>
+          <span class="vs-ep-num more">+</span>
+          <div>
+            <div><span class="vs-ep-title">How Does the Ship Work?</span></div>
+            <div class="vs-ep-desc">A marshmallow-powered engine and a hug beam. Uh-oh, Tutti pressed the wrong button!</div>
+          </div>
+        </li>
+        <li>
+          <span class="vs-ep-num more">+</span>
+          <div>
+            <div><span class="vs-ep-title">Surprise! Look Where It Went</span></div>
+            <div class="vs-ep-desc">One of the aliens&rsquo; favorite collection treasures turns up somewhere unexpected.</div>
+          </div>
+        </li>
+    </ul>
+  </div>
+
+  <div id="faqView" style="display:none;">
+    <div class="builder-header">
+      <button class="builder-back" id="faqBackBtn" type="button" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2>FAQ</h2>
+    </div>
+    <div class="callout">Quick answers for parents and teachers. Tap a question to open it.</div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+
+  <div id="contactView" style="display:none;">
+    <div class="builder-header">
+      <button class="builder-back" id="contactBackBtn" type="button" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2>Contact</h2>
+    </div>
+    <div class="contact-card">
+      <div class="contact-label">Email us</div>
+      <div class="contact-email" id="contactEmail"></div>
+      <div class="contact-actions">
+        <a class="contact-btn primary" id="contactSendBtn" href="#">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M4 7.5l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Send email
+        </a>
+        <button class="contact-btn" id="contactCopyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="contactCopyLabel">Copy address</span>
+        </button>
+      </div>
+      <ul class="contact-topics">
+        <li><b>Feedback.</b> Tell us what your little one loves, or what could work better.</li>
+        <li><b>Song requests.</b> Have a topic, a letter or a lesson you&rsquo;d like to hear in a song? Let us know.</li>
+        <li><b>General information.</b> Questions about the site, the app or the class songs.</li>
+      </ul>
+      <p class="contact-hint">Emails are for grown-ups, so please have a parent or teacher send the message.</p>
+    </div>
   </div>
 
   <div id="libraryView" style="display:none;">
@@ -1359,6 +1676,9 @@ const jukeboxView = document.getElementById('jukeboxView');
 const builderView = document.getElementById('builderView');
 const bonusView = document.getElementById('bonusView');
 const spanishView = document.getElementById('spanishView');
+const videoView = document.getElementById('videoView');
+const faqView = document.getElementById('faqView');
+const contactView = document.getElementById('contactView');
 const navSpanish = document.getElementById('navSpanish');
 let currentTab = 'home';
 
@@ -1379,8 +1699,13 @@ function switchTab(tab){
   jukeboxView.style.display = tab === 'jukebox' ? '' : 'none';
   builderView.style.display = tab === 'builder' ? '' : 'none';
   bonusView.style.display = tab === 'bonus' ? '' : 'none';
-  navPill.style.display = (tab === 'home' || tab === 'builder') ? 'none' : 'inline-flex';
+  videoView.style.display = tab === 'video' ? '' : 'none';
+  faqView.style.display = tab === 'faq' ? '' : 'none';
+  contactView.style.display = tab === 'contact' ? '' : 'none';
+  const noPill = ['home', 'builder', 'video', 'faq', 'contact'];
+  navPill.style.display = noPill.includes(tab) ? 'none' : 'inline-flex';
   syncNav();
+  window.scrollTo(0, 0);
 }
 navLibrary.addEventListener('click', () => switchTab('library'));
 navJukebox.addEventListener('click', goToJukebox);
@@ -1394,6 +1719,68 @@ document.getElementById('tileJukebox').addEventListener('click', goToJukebox);
 document.getElementById('tileBonus').addEventListener('click', () => switchTab('bonus'));
 document.getElementById('bonusBackBtn').addEventListener('click', () => switchTab('home'));
 document.getElementById('headerBrand').addEventListener('click', () => switchTab('home'));
+
+/* ---------- Video Shorts teaser, FAQ, Contact ---------- */
+document.getElementById('tileVideo').addEventListener('click', () => switchTab('video'));
+document.getElementById('tileFaq').addEventListener('click', () => switchTab('faq'));
+document.getElementById('tileContact').addEventListener('click', () => switchTab('contact'));
+document.getElementById('videoBackBtn').addEventListener('click', () => switchTab('home'));
+document.getElementById('faqBackBtn').addEventListener('click', () => switchTab('home'));
+document.getElementById('contactBackBtn').addEventListener('click', () => switchTab('home'));
+
+// FAQ items come from FAQS in data.js
+(function renderFaq(){
+  const list = document.getElementById('faqList');
+  list.innerHTML = FAQS.map((item) => {
+    const paras = item.a.map((p) => `<p>${p}</p>`).join('');
+    const video = item.video
+      ? `<p><a class="faq-video" href="${item.video}" target="_blank" rel="noopener">Watch the walkthrough video</a></p>`
+      : '';
+    return `<details class="faq-item"><summary>${item.q}</summary><div class="faq-answer">${paras}${video}</div></details>`;
+  }).join('');
+  // In-answer links such as <button data-goto="contact"> jump to another view
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-goto]');
+    if (!b) return;
+    const dest = b.dataset.goto;
+    if (dest === 'jukebox') goToJukebox(); else switchTab(dest);
+  });
+})();
+
+// Contact: show the address, wire up Send / Copy
+(function initContact(){
+  document.getElementById('contactEmail').textContent = CONTACT_EMAIL;
+  document.getElementById('contactSendBtn').href =
+    'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Magic Music Box');
+  const copyBtn = document.getElementById('contactCopyBtn');
+  const copyLabel = document.getElementById('contactCopyLabel');
+  let copyTimer = null;
+  function done(ok){
+    copyLabel.textContent = ok ? 'Copied!' : 'Copy address';
+    showToast(ok ? 'Email address copied' : 'Could not copy — please type it in');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyLabel.textContent = 'Copy address'; }, 2000);
+  }
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      done(true);
+    } catch (err) {
+      // Older browsers / blocked clipboard: select-and-copy fallback
+      const ta = document.createElement('textarea');
+      ta.value = CONTACT_EMAIL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
+})();
 
 // Entering the Jukebox tab always shows the main library queue (newest first),
 // not a leftover Bonus Tracks queue — unless something is actively playing,
