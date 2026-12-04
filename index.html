@@ -1632,22 +1632,22 @@ function renderBuilderCatTabs(){
 
 function updateBuilderCount(){
   const n = builderWorkingSet.size;
-  document.getElementById('builderCount').textContent = `${n} of ${SONGS.length} selected`;
+  document.getElementById('builderCount').textContent = `${n} selected`;
   document.getElementById('startJukeboxBtn').disabled = n === 0;
+}
+
+// The songs shown on whichever builder tab is open right now.
+function builderBaseSongs(){
+  if (builderCategory === "bonus") return SONGS.filter(s => s.bonus);
+  if (builderCategory === "spanish") return SONGS.filter(s => s.section === 'spanish');
+  const base = SONGS.filter(isMainSong);
+  return builderCategory === "all" ? base : base.filter(s => s.category.includes(builderCategory));
 }
 
 function renderBuilder(){
   renderBuilderCatTabs();
   const list = document.getElementById('builderList');
-  let base;
-  if (builderCategory === "bonus"){
-    base = SONGS.filter(s => s.bonus);
-  } else if (builderCategory === "spanish"){
-    base = SONGS.filter(s => s.section === 'spanish');
-  } else {
-    base = SONGS.filter(isMainSong);
-    if (builderCategory !== "all") base = base.filter(s => s.category.includes(builderCategory));
-  }
+  const base = builderBaseSongs();
   const filtered = base.slice().reverse();
   list.innerHTML = "";
   if (!filtered.length){
@@ -1677,8 +1677,9 @@ function renderBuilder(){
 }
 
 document.getElementById('selectAllBtn').addEventListener('click', () => {
-  // "Select All" applies to every non-bonus song, not just the current filtered view.
-  builderWorkingSet = new Set(mainGidx);
+  // "Select All" checks every song on the tab you're looking at (All Songs, a category,
+  // Bonus Tracks, or Español) and keeps anything already selected on other tabs.
+  builderBaseSongs().forEach(song => builderWorkingSet.add(SONGS.indexOf(song)));
   renderBuilder();
 });
 document.getElementById('clearAllBtn').addEventListener('click', () => {
